@@ -1,0 +1,263 @@
+/* Animation Tokens & CSS Variables */
+:root {
+  --transition-fast: 120ms;
+  --transition-normal: 180ms;
+  --transition-slow: 320ms;
+
+  --ease-out-cubic: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in-out-cubic: cubic-bezier(0.25, 0.1, 0.25, 0.95);
+  --ease-custom-progress: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* @keyframes Definitions */
+@keyframes hero-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-scale-entrance {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-slide-entrance {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sonar-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 142, 247, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(79, 142, 247, 0);
+  }
+}
+
+@keyframes badge-popup {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes progress-bar-animation {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes milestone-vertical-line {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes terminal-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* Scroll reveals view classes - handled via IntersectionObserver */
+.reveal-init {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.reveal-active-card {
+  animation: scroll-card-entrance var(--transition-slow) var(--ease-out-cubic) forwards;
+}
+
+.reveal-active-scale {
+  animation: scroll-scale-entrance var(--transition-slow) var(--ease-out-cubic) forwards;
+}
+
+.reveal-active-slide {
+  animation: scroll-slide-entrance var(--transition-slow) var(--ease-out-cubic) forwards;
+}
+
+.reveal-active-fade {
+  animation: fade-in-only var(--transition-slow) var(--ease-out-cubic) forwards;
+}
+
+/* Micro-interaction classes */
+.nav-hover-item {
+  transition: color 120ms ease;
+}
+
+.card-hover-item {
+  transition: border-color 180ms ease;
+}
+
+.btn-primary-motion {
+  transition: background-color 150ms ease, transform 120ms var(--ease-out-cubic);
+  will-change: transform;
+}
+
+.btn-primary-motion:hover {
+  background-color: color-mix(in srgb, var(--accent-dev) 92%, #ffffff) !important;
+}
+
+.btn-primary-motion:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-in;
+}
+
+.btn-ghost-motion {
+  transition: background-color 150ms ease, transform 120ms var(--ease-out-cubic);
+  will-change: transform;
+}
+
+.btn-ghost-motion:hover {
+  background-color: var(--accent-dim) !important;
+}
+
+.btn-ghost-motion:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-in;
+}
+
+.portfolio-card-hover {
+  will-change: transform;
+  transition: transform 200ms var(--ease-out-cubic);
+}
+
+.portfolio-card-hover:hover {
+  transform: scale(1.02);
+}
+
+.form-pill-motion {
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.send-btn-motion {
+  transition: transform 100ms ease-out;
+  will-change: transform;
+}
+
+.send-btn-motion:active {
+  transform: scale(0.94);
+  transition: transform 0ms;
+}
+
+
+/* Dashboard States classes */
+.progress-bar-track {
+  transform-origin: left;
+  animation: progress-bar-animation 600ms var(--ease-custom-progress) forwards;
+}
+
+.milestone-connector-line {
+  transform-origin: top;
+  animation: milestone-vertical-line 400ms var(--ease-out-cubic) forwards;
+}
+
+.active-milestone-sonar {
+  animation: sonar-ping 1200ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.new-badge-sonar {
+  animation: badge-popup 160ms var(--ease-out-cubic) forwards;
+}
+
+/* Ambient Terminal Loop Classes */
+.terminal-col-scroll {
+  will-change: transform;
+}
+
+.terminal-scroll-fast {
+  animation: terminal-scroll 35s linear infinite;
+}
+
+.terminal-scroll-slow {
+  animation: terminal-scroll 50s linear infinite;
+}
+
+/* Accessibility Baseline: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms !important;
+    --transition-normal: 0ms !important;
+    --transition-slow: 0ms !important;
+  }
+
+  *, *::before, *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .terminal-col-scroll,
+  .terminal-scroll-fast,
+  .terminal-scroll-slow {
+    animation-play-state: paused !important;
+    transform: translateY(0) !important;
+  }
+
+  .active-milestone-sonar {
+    animation: none !important;
+    box-shadow: 0 0 0 2px var(--accent-dev) !important;
+  }
+
+  .btn-primary-motion:active,
+  .btn-ghost-motion:active,
+  .portfolio-card-hover:hover,
+  .send-btn-motion:active {
+    transform: none !important;
+  }
+}
