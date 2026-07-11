@@ -8,12 +8,12 @@ export const authOptions: NextAuthOptions = {
       type: "oauth",
       version: "2.0",
       authorization: {
-        url: "http://localhost:3003/api/oauth/authorize",
+        url: `${process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003"}/api/oauth/authorize`,
         params: { scope: "profile email" }
       },
       idToken: false,
-      token: "http://localhost:3003/api/oauth/token",
-      userinfo: "http://localhost:3003/api/oauth/userinfo",
+      token: `${process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003"}/api/oauth/token`,
+      userinfo: `${process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003"}/api/oauth/userinfo`,
       clientId: "admin-panel",
       clientSecret: "secret", // Not strictly needed for this local mock, but required by NextAuth typings usually
       profile(profile) {
@@ -65,7 +65,10 @@ export const authOptions: NextAuthOptions = {
       // Allows callback URLs on the same origin
       if (new URL(url).origin === baseUrl) return url;
       // Allow redirects to the auth-panel
-      if (url.startsWith("http://localhost:3003")) return url;
+      const protocol = baseUrl.startsWith("https") ? "https" : "http";
+      const rawAuthUrl = process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003";
+      const authUrl = rawAuthUrl.includes("://") ? rawAuthUrl : `${protocol}://${rawAuthUrl}`;
+      if (url.startsWith(authUrl)) return url;
       return baseUrl;
     }
   },
@@ -75,6 +78,42 @@ export const authOptions: NextAuthOptions = {
   secret: "devcraft_secret_key_client",
 };
 
-const handler = NextAuth(authOptions);
+import { NextRequest } from "next/server";
+
+const handler = (req: NextRequest, ctx: any) => {
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+  const proto = req.headers.get("x-forwarded-proto") || "http";
+  
+  if (host && !process.env.NEXTAUTH_URL) {
+    process.env.NEXTAUTH_URL = `${proto}://${host}`;
+  } else if (process.env.NEXTAUTH_URL && !process.env.NEXTAUTH_URL.startsWith("http")) {
+    process.env.NEXTAUTH_URL = `${proto}://${process.env.NEXTAUTH_URL}`;
+  }
+
+  // Clone and dynamically configure authOptions for this request
+  const dynamicAuthOptions = {
+    ...authOptions,
+    providers: authOptions.providers.map(provider => {
+      if (provider.id === "auth-service") {
+        const rawAuthUrl = process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003";
+        const authUrl = rawAuthUrl.includes("://") ? rawAuthUrl : `${proto}://${rawAuthUrl}`;
+        
+        return {
+          ...provider,
+          authorization: {
+            // @ts-ignore
+            ...provider.authorization,
+            url: `${authUrl}/api/oauth/authorize`,
+          },
+          token: `${authUrl}/api/oauth/token`,
+          userinfo: `${authUrl}/api/oauth/userinfo`,
+        };
+      }
+      return provider;
+    }),
+  };
+
+  return NextAuth(dynamicAuthOptions)(req, ctx);
+};
 
 export { handler as GET, handler as POST };

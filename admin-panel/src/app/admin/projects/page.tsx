@@ -9,6 +9,8 @@ import Button from "../../../components/ui/Button";
 import Loader from "../../../components/ui/Loader";
 import { Project } from "../../../types";
 
+
+
 export default function AdminProjectsPage() {
   const { user } = useAuthStore();
   const queryClient = useQueryClient();
@@ -157,7 +159,7 @@ export default function AdminProjectsPage() {
                         </span>
                       </div>
 
-                      <a href={`http://localhost:3002/dashboard/projects/${p.id}`} target="_blank" rel="noopener noreferrer">
+                      <a href={`${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard/projects/${p.id}`} target="_blank" rel="noopener noreferrer">
                         <Button size="sm" variant="secondary" className="shrink-0">
                           Dev Console <ArrowRight size={14} className="ml-1.5" />
                         </Button>

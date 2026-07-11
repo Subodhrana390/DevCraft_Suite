@@ -15,6 +15,8 @@ export const Navbar: React.FC = () => {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const { user, isAuthenticated } = useAuthStore();
 
+
+
   // Handle scroll detection for blur effect
   useEffect(() => {
     const handleScroll = () => {
@@ -106,7 +108,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {isAuthenticated && user ? (
-            <Link href={user.role === "admin" ? "http://localhost:3001/admin" : (user.role === "developer" ? "http://localhost:3002/dashboard" : "/dashboard")}>
+            <Link href={user.role === "admin" ? `${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/admin` : (user.role === "developer" ? `${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard` : "/dashboard")}>
               <Button size="sm" variant="secondary">
                 {user.role === "admin" ? "Admin Portal" : (user.role === "developer" ? "Developer Panel" : "Dashboard")}{" "}
                 <ArrowRight size={14} className="ml-1.5" />
@@ -164,7 +166,7 @@ export const Navbar: React.FC = () => {
           <div className="border-t border-border-dev pt-4 mt-2 flex flex-col gap-3">
             {isAuthenticated && user ? (
               <Link
-                href={user.role === "admin" ? "http://localhost:3001/admin" : (user.role === "developer" ? "http://localhost:3002/dashboard" : "/dashboard")}
+                href={user.role === "admin" ? `${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/admin` : (user.role === "developer" ? `${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard` : "/dashboard")}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <Button size="md" variant="primary" fullWidth>

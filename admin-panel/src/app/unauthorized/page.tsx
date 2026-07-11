@@ -50,7 +50,7 @@ export default function UnauthorizedPage() {
 
           {user?.role === "developer" && (
             <a
-              href="http://localhost:3002/dashboard"
+              href={`${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard`}
               className="flex items-center justify-center gap-2 bg-[#1A73E8] hover:bg-[#1A73E8]/90 text-white text-[13px] font-medium py-2.5 px-4 rounded-md transition-colors"
             >
               Go to Developer Panel
@@ -60,7 +60,7 @@ export default function UnauthorizedPage() {
 
           {user?.role === "client" && (
             <a
-              href="http://localhost:3000/dashboard"
+              href={`${process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000"}/dashboard`}
               className="flex items-center justify-center gap-2 bg-[#1A73E8] hover:bg-[#1A73E8]/90 text-white text-[13px] font-medium py-2.5 px-4 rounded-md transition-colors"
             >
               Go to Client Dashboard

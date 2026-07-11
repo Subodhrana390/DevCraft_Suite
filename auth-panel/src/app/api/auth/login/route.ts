@@ -66,8 +66,10 @@ export async function POST(request: Request) {
 
     if (!redirectUri) {
       const defaultDashboard = payload.role === "admin"
-        ? "http://localhost:3001/admin"
-        : (payload.role === "developer" ? "http://localhost:3002/dashboard" : "http://localhost:3000/dashboard");
+        ? `${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/admin`
+        : (payload.role === "developer" 
+          ? `${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard` 
+          : `${process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000"}/dashboard`);
 
       return NextResponse.json({
         user: payload,

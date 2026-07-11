@@ -36,15 +36,14 @@ export default function AdminLayout({
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
-  // Authentication & RBAC Check
   useEffect(() => {
     if (isLoading) return; // Wait for NextAuth to finish loading
-    
+
     if (!isAuthenticated || !user) {
       router.push("/login");
     } else if (user.role === "developer") {
       // Redirect developers to the standalone developer panel
-      window.location.href = "http://localhost:3002/dashboard";
+      window.location.href = `${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard`;
     } else if (user.role !== "admin") {
       // Redirect non-admins to the local unauthorized page
       router.push("/unauthorized");

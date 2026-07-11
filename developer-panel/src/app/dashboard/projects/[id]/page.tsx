@@ -13,6 +13,8 @@ import Loader from "../../../../components/ui/Loader";
 import { Project, Deliverable } from "../../../../types";
 import { useReducedMotion } from "../../../../hooks/useReducedMotion";
 
+
+
 export default function ClientProjectDetailPage() {
   const params = useParams();
   const router = useRouter();
@@ -157,7 +159,7 @@ export default function ClientProjectDetailPage() {
       {/* Back link & Header */}
       <div className="flex flex-col gap-3">
         <Link
-          href={user?.role === "admin" ? "http://localhost:3001/admin/projects" : "/dashboard/projects"}
+          href={user?.role === "admin" ? `${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/admin/projects` : "/dashboard/projects"}
           className="flex items-center gap-1.5 text-accent-dev hover:text-accent-dev/80 font-sans text-[14px] font-semibold self-start"
         >
           <ChevronLeft size={16} /> Back to projects

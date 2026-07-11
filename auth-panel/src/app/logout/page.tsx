@@ -55,9 +55,9 @@ function LogoutContent() {
       </div>
 
       {/* Hidden iframes to clear sessions in other panels */}
-      <iframe src="http://localhost:3000/api/auth/federated-logout" className="hidden" />
-      <iframe src="http://localhost:3001/api/auth/federated-logout" className="hidden" />
-      <iframe src="http://localhost:3002/api/auth/federated-logout" className="hidden" />
+      <iframe src={`${process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000"}/api/auth/federated-logout`} className="hidden" />
+      <iframe src={`${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/api/auth/federated-logout`} className="hidden" />
+      <iframe src={`${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/api/auth/federated-logout`} className="hidden" />
     </div>
   );
 }

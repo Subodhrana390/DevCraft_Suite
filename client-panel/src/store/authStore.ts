@@ -28,7 +28,10 @@ export const useAuthStore = (): AuthState => {
     },
 
     logout: () => {
-      signOut({ callbackUrl: "http://localhost:3003/logout?redirect_uri=http://localhost:3000/login" });
+      const authUrl = process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003";
+      const clientUrl = process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000";
+
+      signOut({ callbackUrl: `${authUrl}/logout?redirect_uri=${encodeURIComponent(clientUrl + "/login")}` });
     },
 
     updateProfile: (data: Partial<User>) => {

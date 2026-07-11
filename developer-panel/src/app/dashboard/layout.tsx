@@ -37,12 +37,12 @@ export default function DashboardLayout({
   // Authentication & RBAC Check
   useEffect(() => {
     if (isLoading) return; // Wait for NextAuth to finish loading
-    
+
     if (!isAuthenticated || !user) {
       router.push("/login");
     } else if (user.role === "admin") {
       // Redirect admins to the standalone admin panel
-      window.location.href = "http://localhost:3001/admin";
+      window.location.href = `${process.env.NEXT_PUBLIC_ADMIN_URL || "http://localhost:3001"}/admin`;
     } else if (user.role !== "developer") {
       // Redirect non-developers to the local unauthorized page
       router.push("/unauthorized");

@@ -34,7 +34,7 @@ export async function proxy(req: NextRequest) {
 
     // Call centralized userinfo to validate the token
     try {
-      const valRes = await fetch("http://localhost:3003/api/oauth/userinfo", {
+      const valRes = await fetch(`${process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003"}/api/oauth/userinfo`, {
         headers: {
           Authorization: `Bearer ${token.accessToken}`
         }
@@ -55,7 +55,7 @@ export async function proxy(req: NextRequest) {
 
       // Role-Based Access Control
       if (role === "developer") {
-        return NextResponse.redirect(new URL("http://localhost:3002/dashboard"));
+        return NextResponse.redirect(new URL(`${process.env.NEXT_PUBLIC_DEVELOPER_URL || "http://localhost:3002"}/dashboard`));
       } else if (role !== "admin") {
         // All non-admins (e.g. client or unrecognized roles) go to unauthorized page
         return NextResponse.redirect(new URL("/unauthorized", req.url));

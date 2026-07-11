@@ -28,7 +28,8 @@ export const useAuthStore = (): AuthState => {
     },
 
     logout: () => {
-      signOut({ callbackUrl: "http://localhost:3003/logout" });
+      const authUrl = process.env.NEXT_PUBLIC_AUTH_URL || "http://localhost:3003";
+      signOut({ callbackUrl: `${authUrl}/logout` });
     },
 
     updateProfile: (data: Partial<User>) => {
